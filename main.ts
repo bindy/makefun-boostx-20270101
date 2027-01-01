@@ -23,6 +23,9 @@ for (const post of posts) {
     throw new Error(`not an X post address: ${String(post)}`);
   }
 }
+if (new Set(posts).size !== posts.length) {
+  throw new Error("POSTS.json lists the same post address twice");
+}
 
 mkdirSync(outDir, { recursive: true });
 const targetPath = join(outDir, "POSTS.json");
